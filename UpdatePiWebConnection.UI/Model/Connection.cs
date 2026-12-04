@@ -7,8 +7,7 @@ namespace UpdatePiWebConnection.UI.Model
 {
     public class Connection : ValidationViewModelBase
     {
-        // The path supports RFC 3986-compliant characters
-        private const string DATABASE_CONNECTION_REGEX = @"^https?:\/\/[A-Za-z0-9\-\.]+:\d{2,5}(\/[A-Za-z0-9\-\._~:\/?#\[\]@!$&'()*+,;=%]*)?$";
+        private const string DATABASE_CONNECTION_REGEX = @"^https?:\/\/[A-Za-z0-9\-\.]+(:\d{2,5})?(\/[A-Za-z0-9\-\._~:\/?#\[\]@!$&'()*+,;=%]*)?$";
         private const string CLOUD_CONNECTION_REGEX = @"^https:\/\/piwebcloud-service\.metrology\.zeiss\.com\/\w{8}-\w{4}-\w{4}-\w{4}-\w{12}$";
 
         private bool defaultDatabaseConnection;
@@ -96,7 +95,7 @@ namespace UpdatePiWebConnection.UI.Model
 
             var errorMessage = AuthenticationMode.Type == AuthenticationType.MicrosoftAccountOAuth
                 ? "Invalid URL format. Please use: https://piwebcloud-service.metrology.zeiss.com/{Your_Database_Instance_Id}. Replace {Your_Database_Instance_Id}."
-                : "Invalid URL. Please use this format: https://hostname:port or https://hostname:port/path";
+                : "Invalid URL. Please use this format: https://hostname[:port][/path]";
 
             if (!Regex.IsMatch(DatabaseUrl, regexPattern))
             {
