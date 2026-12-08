@@ -8,7 +8,6 @@ namespace UpdatePiWebConnection.UI.Model
     public class Connection : ValidationViewModelBase
     {
         private const string DATABASE_CONNECTION_REGEX = @"^https?:\/\/[A-Za-z0-9\-\.]+(:\d{2,5})?(\/[A-Za-z0-9\-\._~:\/?#\[\]@!$&'()*+,;=%]*)?$";
-        private const string CLOUD_CONNECTION_REGEX = @"^https:\/\/piwebcloud-service\.metrology\.zeiss\.com\/\w{8}-\w{4}-\w{4}-\w{4}-\w{12}$";
 
         private bool defaultDatabaseConnection;
         private string _directory;
@@ -89,15 +88,9 @@ namespace UpdatePiWebConnection.UI.Model
 
             ClearErrors(nameof(DatabaseUrl));
 
-            var regexPattern = AuthenticationMode.Type == AuthenticationType.MicrosoftAccountOAuth
-                ? CLOUD_CONNECTION_REGEX
-                : DATABASE_CONNECTION_REGEX;
+            var errorMessage = "Invalid URL. Please use this format: https://hostname[:port][/path]";
 
-            var errorMessage = AuthenticationMode.Type == AuthenticationType.MicrosoftAccountOAuth
-                ? "Invalid URL format. Please use: https://piwebcloud-service.metrology.zeiss.com/{Your_Database_Instance_Id}. Replace {Your_Database_Instance_Id}."
-                : "Invalid URL. Please use this format: https://hostname[:port][/path]";
-
-            if (!Regex.IsMatch(DatabaseUrl, regexPattern))
+            if (!Regex.IsMatch(DatabaseUrl, DATABASE_CONNECTION_REGEX))
             {
                 AddError(errorMessage, nameof(DatabaseUrl));
             }

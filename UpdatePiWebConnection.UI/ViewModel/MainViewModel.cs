@@ -74,11 +74,6 @@ namespace UpdatePiWebConnection.UI.ViewModel
                     Connection.DatabaseUrl = string.Empty;
                 }
 
-                if (SelectedAuthenticationMode.Type == AuthenticationType.MicrosoftAccountOAuth)
-                {
-                    Connection.DatabaseUrl = "https://piwebcloud-service.metrology.zeiss.com/{Your_Database_Instance_Id}";
-                }
-
                 UpdateCommand.OnCanExecuteChanged();
             }
         }
